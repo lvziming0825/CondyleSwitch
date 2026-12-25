@@ -1,2 +1,5 @@
 # CondyleSwitch
-Multi-Scale Mechano-Hormonal Ser/Thr Kinome &amp; Risk-Triage Companion Repository
+
+![CondyleSwitch Showcase Placeholder](./CondyleSwitch_Placeholder.png)
+
+*Private repository initialized — full open-science release and documentation under preparation.*
