@@ -1,0 +1,25 @@
+CondyleSwitch — Staged Peer-Review Inspection & Academic Non-Commercial License
+Copyright (c) 2026 Fengcong Wang and Yang Lyu. All rights reserved.
+
+1. PEER-REVIEW & ACADEMIC VERIFICATION GRANT (PRE-ACCEPTANCE STAGE)
+   Permission is hereby granted, free of charge, to journal editors, peer reviewers,
+   and academic researchers solely to inspect, execute, and verify the deterministic
+   reproducibility scripts, frozen MPNI model weights, and representative 3D showcase
+   structures contained in this repository for non-commercial scientific evaluation.
+
+2. ANTI-SCOOPING & PRE-PUBLICATION PROTECTION
+   Prior to formal peer-reviewed publication of the associated manuscript:
+   - Redistribution, commercial exploitation, derivative database republication, or
+     automated harvesting of structural coordinates, scoring weights, or mechanistic
+     rankings without explicit written permission from the authors is strictly prohibited.
+   - Complete secondary discovery tables (Supplementary Tables S1-S10) and the full
+     360-structure coordinate archive (Supplementary Data S1) are deposited confidentially
+     for peer review and will transition to an open archival release (MIT Code License /
+     CC BY-NC 4.0 Data License; AlphaFold 3 outputs subject to Google DeepMind AlphaFold
+     Server Terms of Use) immediately upon formal manuscript acceptance.
+
+3. STRICT PRECLINICAL & NON-CLINICAL DISCLAIMER
+   THE SOFTWARE, MODELS, BIOMARKER WEIGHTS, AND CO-FOLDED STRUCTURAL COORDINATES ARE
+   PROVIDED "AS IS" FOR EXPLORATORY COMPUTATIONAL AND PRECLINICAL RESEARCH ONLY.
+   NOTHING IN THIS REPOSITORY CONSTITUTES MEDICAL ADVICE, DIAGNOSTIC CERTIFICATION,
+   OR CLINICAL PRESCRIBING GUIDANCE.
