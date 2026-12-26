@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CondyleSwitch | Interactive 3D All-Atom Folding &amp; Preclinical Pocket Showcase</title>
+  <script src="https://3Dmol.org/build/3Dmol-min.js"></script>
+  <script src="./structures_showcase.js"></script>
+  <style>
+    :root {
+      --bg-deep: #060b19;
+      --bg-panel: #0d1629;
+      --bg-card: #13203b;
+      --border: #1e3358;
+      --cyan: #38bdf8;
+      --amber: #fbbf24;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif; }
+    body { background: var(--bg-deep); color: var(--text-main); display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+    header {
+      background: linear-gradient(90deg, #050914 0%, #0d1b36 60%, #081225 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 13px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
+    header h1 { font-size: 17px; font-weight: 700; letter-spacing: 0.2px; }
+    header h1 span { color: var(--cyan); }
+    header .sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .stage-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #7dd3fc;
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .disclaimer {
+      background: rgba(245, 158, 11, 0.1);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.28);
+      color: #fde68a;
+      font-size: 12px;
+      padding: 7px 22px;
+    }
+    .layout { display: grid; grid-template-columns: 370px 1fr; flex: 1; min-height: 0; }
+    .sidebar {
+      background: var(--bg-panel);
+      border-right: 1px solid var(--border);
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sidebar h2 {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #7dd3fc;
+      margin: 6px 0 2px;
+    }
+    .card-btn {
+      text-align: left;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: rgba(19, 32, 59, 0.65);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      color: var(--text-main);
+    }
+    .card-btn:hover { border-color: #3b82f6; background: var(--bg-card); }
+    .card-btn.active {
+      border-color: var(--cyan);
+      background: rgba(14, 165, 233, 0.16);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.45);
+    }
+    .card-btn .cat { font-size: 10.5px; font-weight: 700; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.4px; }
+    .card-btn .ttl { font-size: 13.5px; font-weight: 700; color: var(--text-main); margin-top: 4px; }
+    .card-btn .meta { font-size: 11.5px; color: var(--text-muted); margin-top: 5px; line-height: 1.38; }
+    .policy-box {
+      margin-top: auto;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.48;
+    }
+    .policy-box strong { color: #e2e8f0; }
+    .main-view { display: flex; flex-direction: column; position: relative; min-height: 0; }
+    .toolbar {
+      padding: 11px 18px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(13, 22, 41, 0.95);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .info-box { max-width: 64%; }
+    .info-box .st-title { font-size: 15px; font-weight: 700; color: var(--text-main); }
+    .info-box .st-desc { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+    .ctrl-btn {
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--bg-card);
+      cursor: pointer;
+      color: var(--text-main);
+      transition: all 0.15s;
+    }
+    .ctrl-btn:hover { border-color: var(--cyan); }
+    #viewer { flex: 1; width: 100%; position: relative; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="dot"></div>
+      <div>
+        <h1>Condyle<span>Switch</span> &mdash; Interactive 3D All-Atom Folding &amp; Pocket Showcase</h1>
+        <div class="sub">Official AlphaFold 3 &amp; MIT Boltz-2 Atomic Coordinates &middot; WebGL Powered by 3Dmol.js</div>
+      </div>
+    </div>
+    <div class="stage-pill">Peer-Review Showcase (3 Primary Exemplars &middot; SHA-256 Verified)</div>
+  </header>
+  <div class="disclaimer">
+    <strong>Preclinical Research Boundary:</strong> Co-folded kinase&ndash;substrate and kinase&ndash;ligand models represent structural biology and preclinical tool-compound hypotheses strictly for <em>ex vivo</em> and animal validation, not clinical prescribing recommendations.
+  </div>
+  <div class="layout">
+    <aside class="sidebar">
+      <div id="cardsContainer" style="display:flex;flex-direction:column;gap:9px;"></div>
+      <div class="policy-box">
+        <strong>Staged Peer-Review Data Protection:</strong><br/>
+        This interactive gallery displays the 3 primary manuscript showcase structures (Figures 5a, 5c, and 7b). To prevent premature target scooping prior to publication, the remaining 357 structural models and secondary screening tables are deposited confidentially with <em>eBioMedicine</em> editors and reviewers (cryptographically verifiable via <code>data/SHA256_AUDIT_MANIFEST.json</code>) and unlock upon formal acceptance.
+      </div>
+    </aside>
+    <main class="main-view">
+      <div class="toolbar">
+        <div class="info-box">
+          <div class="st-title" id="activeTitle">Loading 3D complex...</div>
+          <div class="st-desc" id="activeDesc"></div>
+        </div>
+        <div class="controls">
+          <button class="ctrl-btn" id="btnSpin">360&deg; Spin: On</button>
+          <button class="ctrl-btn" id="btnSurf">Pocket Surface: Off</button>
+          <button class="ctrl-btn" id="btnBg">Canvas: Dark Studio</button>
+          <button class="ctrl-btn" id="btnReset">Reset View</button>
+        </div>
+      </div>
+      <div id="viewer"></div>
+    </main>
+  </div>
+  <script>
+    (function() {
+      const items = window.CONDYLESWITCH_SHOWCASE || [];
+      const container = document.getElementById("cardsContainer");
+      const viewerDiv = document.getElementById("viewer");
+      let darkBg = true;
+      const viewer = $3Dmol.createViewer(viewerDiv, { backgroundColor: "#070d1c", antialias: true });
+      let spinning = true;
+      let showSurface = false;
+      let currentIdx = 0;
+
+      function renderStructure(idx) {
+        currentIdx = idx;
+        const item = items[idx];
+        document.querySelectorAll(".card-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+        document.getElementById("activeTitle").textContent = item.title;
+        document.getElementById("activeDesc").textContent = item.description;
+
+        viewer.clear();
+        viewer.setBackgroundColor(darkBg ? "#070d1c" : "#ffffff");
+        viewer.addModel(item.cifData, "cif");
+        viewer.setStyle({ chain: "A" }, { cartoon: { color: "#38bdf8", opacity: 0.94 } });
+        viewer.setStyle({ chain: "B" }, { cartoon: { color: "#fbbf24", opacity: 0.95 }, stick: { radius: 0.15, colorscheme: "Jmol" } });
+        viewer.setStyle({ hetflag: true }, { stick: { radius: 0.25, colorscheme: "Jmol" } });
+
+        (item.highlights || []).forEach(h => {
+          const sel = { chain: h.chain, resi: h.resi };
+          viewer.addStyle(sel, { stick: { radius: 0.26, color: h.color } });
+          viewer.addResLabels(sel, {
+            fontSize: 11,
+            fontColor: "#f8fafc",
+            backgroundColor: "#0f172a",
+            backgroundOpacity: 0.85,
+            borderThickness: 1,
+            borderColor: h.color
+          });
+        });
+
+        if (showSurface) {
+          viewer.addSurface($3Dmol.SurfaceType.VDW, { opacity: 0.20, color: "#38bdf8" }, { chain: "A" });
+        }
+        viewer.zoomTo();
+        viewer.render();
+        viewer.spin(spinning ? "y" : false);
+      }
+
+      const h1 = document.createElement("h2");
+      h1.textContent = "Primary Showcase Complexes";
+      container.appendChild(h1);
+
+      items.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "card-btn";
+        btn.innerHTML =
+          '<div class="cat">' + item.category + '</div>' +
+          '<div class="ttl">' + item.title + '</div>' +
+          '<div class="meta">' + item.description + '</div>';
+        btn.onclick = () => renderStructure(idx);
+        container.appendChild(btn);
+      });
+
+      document.getElementById("btnSpin").onclick = function() {
+        spinning = !spinning;
+        this.textContent = "360° Spin: " + (spinning ? "On" : "Off");
+        viewer.spin(spinning ? "y" : false);
+      };
+      document.getElementById("btnSurf").onclick = function() {
+        showSurface = !showSurface;
+        this.textContent = "Pocket Surface: " + (showSurface ? "On" : "Off");
+        renderStructure(currentIdx);
+      };
+      document.getElementById("btnBg").onclick = function() {
+        darkBg = !darkBg;
+        this.textContent = "Canvas: " + (darkBg ? "Dark Studio" : "Pure White");
+        renderStructure(currentIdx);
+      };
+      document.getElementById("btnReset").onclick = function() {
+        viewer.zoomTo();
+        viewer.render();
+      };
+
+      if (items.length > 0) renderStructure(0);
+    })();
+  </script>
+</body>
+</html>
