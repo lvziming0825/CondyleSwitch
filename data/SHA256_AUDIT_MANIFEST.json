@@ -1,0 +1,167 @@
+{
+  "repository": "https://github.com/lvziming0825/CondyleSwitch",
+  "manuscript_title": "The pubertal female mechano-estrogen Ser/Thr kinome switch in condylar resorption: salivary triage and preclinical kinase blockade",
+  "target_journal": "eBioMedicine (The Lancet Discovery Science)",
+  "access_tier": "Staged Peer-Review Edition (Anti-Scooping Protection + Cryptographic Provenance Verification)",
+  "generated_utc": "2026-12-26T14:57:31Z",
+  "editorial_manager_confidential_files": [
+    {
+      "filename": "Supplementary_Tables_S1-S10.xlsx",
+      "size_bytes": 222455,
+      "sha256": "d20e5bba4a940912599afe70b4e1214cea05a0998b07d2296fa26d4608b8d11e",
+      "editorial_manager_deposit": "Confidential Peer-Review Deposit (Unlocks on Formal Acceptance)",
+      "contents_summary": "Complete Supplementary Tables S1-S10 (13 sheets: 133 variants, 177 Ser/Thr kinome switches, 360 structural folds, 12x15ns MD metrics, 56-compound TLRS v2 matrix)"
+    },
+    {
+      "filename": "Supplementary_Data_S1.zip",
+      "size_bytes": 10661744,
+      "sha256": "56f985bb8e16747ce9041d5eb704ea60bf481c1deaa48be6b0d9aca2d66cf40d",
+      "editorial_manager_deposit": "Confidential Peer-Review Deposit (Unlocks on Formal Acceptance)",
+      "contents_summary": "Complete 3D Atomic Coordinate Archive, PyMOL .pse Sessions, Standalone 3Dmol.js Bundle & Frozen MPNI Package"
+    },
+    {
+      "filename": "Supplementary_Appendix.pdf",
+      "size_bytes": 1262557,
+      "sha256": "f3e378cb03274ad3f55f239239ce1fba3c60a05f74220d747a343602bdc00caa",
+      "editorial_manager_deposit": "Confidential Peer-Review Deposit (Unlocks on Formal Acceptance)",
+      "contents_summary": "Supplementary Methods, Extended Figures S1-S4 & TRIPOD+AI Checklist"
+    },
+    {
+      "filename": "Supplementary_Movie_S1.mp4",
+      "size_bytes": 50063047,
+      "sha256": "5becd9034b0bc080bd237ed11b49593cb3031b703832329b863ea74cb54f7915",
+      "editorial_manager_deposit": "Confidential Peer-Review Deposit (Unlocks on Formal Acceptance)",
+      "contents_summary": "2.5K QHD 60fps Dual-Engine AlphaFold 3 vs MIT Boltz-2 All-Atom Superposition"
+    },
+    {
+      "filename": "Supplementary_Movie_S2.mp4",
+      "size_bytes": 26622604,
+      "sha256": "68d7e52884d6dfaf77168bd783d84b7f443e013a53e39692a41dc313efb27d26",
+      "editorial_manager_deposit": "Confidential Peer-Review Deposit (Unlocks on Formal Acceptance)",
+      "contents_summary": "2.5K QHD 60fps 37.0 C Explicit-Water Saline MD Phospho-Clamp vs Alanine Dissociation"
+    },
+    {
+      "filename": "Supplementary_Movie_S3.mp4",
+      "size_bytes": 71865483,
+      "sha256": "9c611ce7441f8174e2a0f8f940598f27032606696bf7c18ff0a025ea53462ecf",
+      "editorial_manager_deposit": "Confidential Peer-Review Deposit (Unlocks on Formal Acceptance)",
+      "contents_summary": "2.5K QHD 60fps Preclinical Kinase Inhibitor 3D Pocket Co-Folding"
+    }
+  ],
+  "locked_ensemble_summary": {
+    "cross_species_scrna_total_cells": 131030,
+    "unbiased_human_ser_thr_kinome_screened": 372,
+    "dual_engine_af3_boltz2_total_models": 360,
+    "explicit_water_37C_saline_md_total_ns": 180.0,
+    "explicit_water_37C_saline_md_runs": [
+      {
+        "run_id": "MD_01_RIPK3_MLKL_PHOS",
+        "state": "PHOS",
+        "simulated_ns": 15.0,
+        "temperature_C": 37.0,
+        "nacl_M": 0.15,
+        "mean_pocket_salt_bridge_dist_A": 2.69,
+        "salt_bridge_3_5A_occupancy_pct": 98.8
+      },
+      {
+        "run_id": "MD_01_RIPK3_MLKL_UNMOD",
+        "state": "UNMOD",
+        "simulated_ns": 15.0,
+        "temperature_C": 37.0,
+        "nacl_M": 0.15,
+        "mean_pocket_salt_bridge_dist_A": 5.758,
+        "salt_bridge_3_5A_occupancy_pct": 0.3
+      },
+      {
+        "run_id": "MD_01_RIPK3_MLKL_ALA_MUT",
+        "state": "ALA_MUT",
+        "simulated_ns": 15.0,
+        "temperature_C": 37.0,
+        "nacl_M": 0.15,
+        "mean_pocket_salt_bridge_dist_A": 7.281,
+        "salt_bridge_3_5A_occupancy_pct": 0.0
+      },
+      {
+        "run_id": "MD_02_MK2_RIPK1_PHOS",
+        "state": "PHOS",
+        "simulated_ns": 15.0,
+        "temperature_C": 37.0,
+        "nacl_M": 0.15,
+        "mean_pocket_salt_bridge_dist_A": 2.584,
+        "salt_bridge_3_5A_occupancy_pct": 100.0
+      },
+      {
+        "run_id": "MD_02_MK2_RIPK1_UNMOD",
+        "state": "UNMOD",
+        "simulated_ns": 15.0,
+        "temperature_C": 37.0,
+        "nacl_M": 0.15,
+        "mean_pocket_salt_bridge_dist_A": 19.226,
+        "salt_bridge_3_5A_occupancy_pct": 0.0
+      },
+      {
+        "run_id": "MD_02_MK2_RIPK1_ALA_MUT",
+        "state": "ALA_MUT",
+        "simulated_ns": 15.0,
+        "temperature_C": 37.0,
+        "nacl_M": 0.15,
+        "mean_pocket_salt_bridge_dist_A": 15.782,
+        "salt_bridge_3_5A_occupancy_pct": 0.0
+      },
+      {
+        "run_id": "MD_03_ERK1_RUNX2_PHOS",
+        "state": "PHOS",
+        "simulated_ns": 15.0,
+        "temperature_C": 37.0,
+        "nacl_M": 0.15,
+        "mean_pocket_salt_bridge_dist_A": 2.617,
+        "salt_bridge_3_5A_occupancy_pct": 100.0
+      },
+      {
+        "run_id": "MD_03_ERK1_RUNX2_UNMOD",
+        "state": "UNMOD",
+        "simulated_ns": 15.0,
+        "temperature_C": 37.0,
+        "nacl_M": 0.15,
+        "mean_pocket_salt_bridge_dist_A": 17.883,
+        "salt_bridge_3_5A_occupancy_pct": 0.0
+      },
+      {
+        "run_id": "MD_03_ERK1_RUNX2_ALA_MUT",
+        "state": "ALA_MUT",
+        "simulated_ns": 15.0,
+        "temperature_C": 37.0,
+        "nacl_M": 0.15,
+        "mean_pocket_salt_bridge_dist_A": 13.742,
+        "salt_bridge_3_5A_occupancy_pct": 0.0
+      },
+      {
+        "run_id": "MD_04_GSK3B_SOX9_PHOS",
+        "state": "PHOS",
+        "simulated_ns": 15.0,
+        "temperature_C": 37.0,
+        "nacl_M": 0.15,
+        "mean_pocket_salt_bridge_dist_A": 2.585,
+        "salt_bridge_3_5A_occupancy_pct": 100.0
+      },
+      {
+        "run_id": "MD_04_GSK3B_SOX9_UNMOD",
+        "state": "UNMOD",
+        "simulated_ns": 15.0,
+        "temperature_C": 37.0,
+        "nacl_M": 0.15,
+        "mean_pocket_salt_bridge_dist_A": 58.69,
+        "salt_bridge_3_5A_occupancy_pct": 0.0
+      },
+      {
+        "run_id": "MD_04_GSK3B_SOX9_ALA_MUT",
+        "state": "ALA_MUT",
+        "simulated_ns": 15.0,
+        "temperature_C": 37.0,
+        "nacl_M": 0.15,
+        "mean_pocket_salt_bridge_dist_A": 23.695,
+        "salt_bridge_3_5A_occupancy_pct": 0.0
+      }
+    ]
+  }
+}

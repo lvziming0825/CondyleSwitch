@@ -1,0 +1,48 @@
+{
+  "model_name": "MPNI (Mechano-Phospho-Necroptosis Index)",
+  "reporting_standard": "TRIPOD+AI (Lancet / eBioMedicine compliant)",
+  "training_compendium_geo_accessions": [
+    "GSE276088",
+    "GSE280821",
+    "GSE303194",
+    "GSE276978"
+  ],
+  "training_n_mammalian_samples": 50,
+  "human_training_exposure": 0,
+  "external_human_blind_cohorts": [
+    "GSE205389 (n=10)",
+    "GSE247273 (n=6)",
+    "GSE289871 (n=14)"
+  ],
+  "external_human_n_samples": 30,
+  "zero_species_and_study_overlap_verified": true,
+  "single_patient_inductive_invariance_max_diff": 0.0,
+  "nested_LOCO_selected_C": 0.05,
+  "nested_LOCO_mean_AUC": 0.8134,
+  "perm1000_LOCO_pval": 0.001,
+  "feature_names": [
+    "F1_Mechano_EstrogenCatab_Vs_Guard",
+    "F2_p38_JNK_ERK_Switch_Vs_Guard",
+    "F3_MK2_RIPK_MLKL_Necro_Vs_Guard",
+    "F4_RUNX2_CatabolicTRAP_Vs_Guard"
+  ],
+  "scaler_mean": [
+    0.2354293734335839,
+    0.1704667669172932,
+    0.004534035087719295,
+    0.06638701754385963
+  ],
+  "scaler_scale": [
+    0.12550804635329757,
+    0.1575582912743464,
+    0.14730386980172977,
+    0.17128809271715
+  ],
+  "logistic_coef": [
+    0.11071572887825272,
+    0.0701926995317515,
+    0.22786224898173654,
+    0.1778092940682665
+  ],
+  "logistic_intercept": -0.29613277681269545
+}
