@@ -4,7 +4,7 @@
 
 <br/>
 
-[![Target Journal](https://img.shields.io/badge/Manuscript-eBioMedicine%20(Under%20Submission)-0284c7?style=flat-square)](#)
+[![Target Journal](https://img.shields.io/badge/Manuscript-eBioMedicine%20(Submitted)-0284c7?style=flat-square)](#)
 [![Folding Engines](https://img.shields.io/badge/All--Atom%20Folding-AlphaFold%203%20%C3%97%20MIT%20Boltz--2-38bdf8?style=flat-square)](#interactive-3d-protein-folding-showcase--process-dynamics)
 [![Explicit-Water MD](https://img.shields.io/badge/OpenMM%20MD-37.0%20%C2%B0C%20%C2%B7%200.15%20M%20NaCl%20(180%20ns)-f59e0b?style=flat-square)](#interactive-3d-protein-folding-showcase--process-dynamics)
 [![TRIPOD+AI](https://img.shields.io/badge/TRIPOD%2BAI-Zero--Leakage%20Blind%20Human%20Validation-14b8a6?style=flat-square)](#one-command-reviewer-reproducibility-zero-dependencies--01-s)
@@ -16,6 +16,8 @@
   <a href="./docs/index.html">Offline Standalone Viewer (<code>docs/index.html</code>)</a>
   &nbsp;&middot;&nbsp;
   <a href="#one-command-reviewer-reproducibility-zero-dependencies--01-s">1-Command Blind Validation</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://github.com/lvziming0825/CondyleSwitch/releases/tag/v1.0.0-peer-review">Download Supplementary Data S1 (10.17 MB)</a>
 </h3>
 
 </div>
@@ -114,26 +116,27 @@ To balance **uncompromised peer-review auditability** with **pre-acceptance anti
 
 1. **Publicly Verifiable in This Repository Today:**
    - The **3 primary main-figure 3D atomic coordinate models** ([`structures/`](./structures/)) and interactive WebGL viewer ([`docs/index.html`](./docs/index.html)).
+   - The **complete `Supplementary_Data_S1.zip` 3D structural archive (`10.17 MB`, `102` files)** — hosted directly as a single-file [**GitHub Release asset (`v1.0.0-peer-review`)**](https://github.com/lvziming0825/CondyleSwitch/releases/download/v1.0.0-peer-review/Supplementary_Data_S1.zip) (avoiding Editorial Manager multi-file `.zip` auto-extraction), containing top-ranked official Google DeepMind `AlphaFold 3` and multi-seed `MIT Boltz-2` structures across all `18` paired triad states (`UNMOD / PHOS / ALA_MUT`), all `19` co-folded kinase–ligand pockets, `7` binary PyMOL `.pse` sessions (`Figure 5` and `Figure 7`), and the frozen `TRIPOD+AI` `MPNI` parameter package.
    - The **complete frozen `MPNI` mathematical weights** ([`data/mpni_frozen_weights.json`](./data/mpni_frozen_weights.json)), aggregated 3-cohort human blind module scores ([`data/human_3cohorts_blind_module_scores.csv`](./data/human_3cohorts_blind_module_scores.csv)), and zero-dependency analytical verifier ([`scripts/verify_mpni_blind_cohorts.py`](./scripts/verify_mpni_blind_cohorts.py)).
    - Compressed `720p` process videos and looping 3D trajectory animations ([`assets/`](./assets/)).
 2. **Confidentially Deposited in *eBioMedicine* Editorial Manager & Cryptographically Locked via `SHA-256`:**
-   - To prevent premature target scooping prior to formal acceptance, the exhaustive `56`-compound `TLRS v2` screening matrix, full `133`-variant `AlphaGenome 2` catalog, full `177`-pair Ser/Thr kinome table (`Supplementary_Tables_S1-S10.xlsx`), and the full `360`-structure archive (`Supplementary_Data_S1.zip`) are provided directly to *eBioMedicine* editors and peer reviewers via Editorial Manager.
-   - Every confidential file is cryptographically locked in [`data/SHA256_AUDIT_MANIFEST.json`](./data/SHA256_AUDIT_MANIFEST.json). Reviewers holding the Editorial Manager files can verify byte-for-byte authenticity in one command:
+   - To prevent premature target scooping prior to formal acceptance, the exhaustive `56`-compound `TLRS v2` screening matrix, full `133`-variant `AlphaGenome 2` catalog, and full `177`-pair Ser/Thr kinome table (`Supplementary_Tables_S1-S10.xlsx`), together with `Supplementary_Appendix.pdf` and full-resolution `2.5K QHD` `Supplementary_Movie_S1–S3.mp4`, are provided directly to *eBioMedicine* editors and peer reviewers via Editorial Manager.
+   - Every supplementary archive (both the public `Supplementary_Data_S1.zip` Release asset and the Editorial Manager deposits) is cryptographically locked in [`data/SHA256_AUDIT_MANIFEST.json`](./data/SHA256_AUDIT_MANIFEST.json). Reviewers can verify byte-for-byte authenticity in one command:
 
 ```bash
-python scripts/verify_provenance_checksums.py --supplementary-dir /path/to/Editorial_Manager_Files
+python scripts/verify_provenance_checksums.py --supplementary-dir /path/to/Supplementary_Files
 ```
 
-| Confidential Peer-Review Archive | File Size | Locked `SHA-256` Digest (Prefix...Suffix) | Availability Tier |
+| Peer-Review Supplementary Archive | File Size | Locked `SHA-256` Digest (Prefix...Suffix) | Availability Tier |
 | :--- | :---: | :--- | :--- |
+| `Supplementary_Data_S1.zip` | 10.17 MB | `56f985bb8e16747c...aca2d66cf40d` | [**Public GitHub Release (`v1.0.0-peer-review`)**](https://github.com/lvziming0825/CondyleSwitch/releases/download/v1.0.0-peer-review/Supplementary_Data_S1.zip) |
 | `Supplementary_Tables_S1-S10.xlsx` | 0.21 MB | `d20e5bba4a940912...6d4608b8d11e` | Confidential Editorial Manager Deposit |
-| `Supplementary_Data_S1.zip` | 10.17 MB | `56f985bb8e16747c...aca2d66cf40d` | Confidential Editorial Manager Deposit |
-| `Supplementary_Appendix.pdf` | 1.20 MB | `f3e378cb03274ad3...3602bdc00caa` | Confidential Editorial Manager Deposit |
+| `Supplementary_Appendix.pdf` | 1.21 MB | `95509de8bd8ba1be...2354caa4b2a8` | Confidential Editorial Manager Deposit |
 | `Supplementary_Movie_S1.mp4` | 47.74 MB | `5becd9034b0bc080...a74cb54f7915` | Confidential Editorial Manager Deposit |
 | `Supplementary_Movie_S2.mp4` | 25.39 MB | `68d7e52884d6dfaf...c313efb27d26` | Confidential Editorial Manager Deposit |
 | `Supplementary_Movie_S3.mp4` | 68.54 MB | `9c611ce7441f8174...25ea53462ecf` | Confidential Editorial Manager Deposit |
 
-Upon formal manuscript acceptance, the complete `Tables S1–S10` CSV datasets and full `360`-structure archive will be unlocked in this repository under a permanent Zenodo `v1.0.0` DOI.
+Upon formal manuscript acceptance, the complete `Tables S1–S10` CSV datasets will also be unlocked in this repository under a permanent Zenodo `v1.0.0` DOI.
 
 ---
 
