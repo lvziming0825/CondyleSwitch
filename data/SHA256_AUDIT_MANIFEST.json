@@ -16,13 +16,13 @@
       "filename": "Supplementary_Data_S1.zip",
       "size_bytes": 10661744,
       "sha256": "56f985bb8e16747ce9041d5eb704ea60bf481c1deaa48be6b0d9aca2d66cf40d",
-      "editorial_manager_deposit": "Confidential Peer-Review Deposit (Unlocks on Formal Acceptance)",
+      "editorial_manager_deposit": "Public GitHub Release Asset (v1.0.0-peer-review)",
       "contents_summary": "Complete 3D Atomic Coordinate Archive, PyMOL .pse Sessions, Standalone 3Dmol.js Bundle & Frozen MPNI Package"
     },
     {
       "filename": "Supplementary_Appendix.pdf",
-      "size_bytes": 1262557,
-      "sha256": "f3e378cb03274ad3f55f239239ce1fba3c60a05f74220d747a343602bdc00caa",
+      "size_bytes": 1270829,
+      "sha256": "95509de8bd8ba1be243eb1e49a6358fe533bc3108bd2258ef90b2354caa4b2a8",
       "editorial_manager_deposit": "Confidential Peer-Review Deposit (Unlocks on Formal Acceptance)",
       "contents_summary": "Supplementary Methods, Extended Figures S1-S4 & TRIPOD+AI Checklist"
     },
